@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ПР3 — ГОСТ 28147-89 (режим простой замены)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1>ПР3. ГОСТ 28147-89. Режим простой замены</h1>
+        <p class="subtitle">Шифрование 64-битных блоков с 256-битным ключом в кодировке Windows-1251</p>
+      </div>
+      <nav>
+        <a href="index.html">Главная</a>
+        <a href="pr1-caesar.html">ПР1</a>
+        <a href="pr2-permutation.html">ПР2</a>
+        <a href="pr3-gost28147.html" class="active">ПР3</a>
+        <a href="pr4-kuznyechik.html">ПР4</a>
+        <a href="pr5-algorithms.html">ПР5</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="card">
+      <h2>Исходные данные</h2>
+      <div class="row">
+        <div class="col">
+          <label for="messageInput">Открытое сообщение (ровно 8 букв, Windows-1251)</label>
+          <input type="text" id="messageInput" value="КРИПТОГР" maxlength="8" />
+        </div>
+        <div class="col">
+          <label for="keyInput">Ключ (первые 32 буквы ФИО без пробелов, Windows-1251)</label>
+          <input type="text" id="keyInput" value="ИвановДементийАндреевичИвановДем" maxlength="32" />
+        </div>
+      </div>
+
+      <div class="btn-group">
+        <button id="btnEncrypt">Зашифровать и показать все раунды</button>
+      </div>
+
+      <label for="cipherHex">Зашифрованный блок (HEX, 64 бита)</label>
+      <input type="text" id="cipherHex" placeholder="Появится после шифрования..." />
+      <div class="btn-group" style="margin-top: 10px;">
+        <button id="btnDecrypt" class="secondary">Расшифровать этот HEX-блок</button>
+      </div>
+      <div id="statusMsg"></div>
+    </div>
+
+    <div class="card" id="resultCard" style="display: none;">
+      <h2>Результаты и трассировка 32 раундов</h2>
+      <div id="resultContent"></div>
+    </div>
+  </main>
+
+  <footer>ЯГТУ · СКЗИ · ПР3 «ГОСТ 28147-89» · 2026</footer>
+  <script src="js/common.js"></script>
+  <script src="js/pr3-gost28147.js"></script>
+</body>
+</html>
