@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ПР4 — Линейное преобразование L («Кузнечик»)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1>ПР4. Линейное преобразование L («Кузнечик»)</h1>
+        <p class="subtitle">ГОСТ 34.12-2015/2018 · Умножение в поле Галуа GF(2<sup>8</sup>) по модулю 0x1C3</p>
+      </div>
+      <nav>
+        <a href="index.html">Главная</a>
+        <a href="pr1-caesar.html">ПР1</a>
+        <a href="pr2-permutation.html">ПР2</a>
+        <a href="pr3-gost28147.html">ПР3</a>
+        <a href="pr4-kuznyechik.html" class="active">ПР4</a>
+        <a href="pr5-algorithms.html">ПР5</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="card">
+      <h2>Как работает преобразование L (что должно получиться)</h2>
+      <p class="muted" style="margin:0;">
+        Это <strong>линейный слой L</strong> из ГОСТ 34.12-2015 («Кузнечик»), а не шифрование текста в слово.
+        На каждом раунде все 16 байтов входного вектора <code>V</code> умножаются на константы <code>c<sub>i</sub></code> в поле Галуа GF(2<sup>8</sup>) по модулю <code>0x1C3</code>,
+        результаты складываются через XOR в один новый байт <code>a<sub>⊕</sub></code>, после чего вектор сдвигается вправо на 1 байт (последний байт отбрасывается), а <code>a<sub>⊕</sub></code> ставится в начало.
+        Чтобы убедиться, что алгоритм работает верно, нажмите <strong>«Тест из методички (C1)»</strong> — программа должна получить <code>DD₁₆</code>.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>Параметры преобразования L</h2>
+      <div class="row">
+        <div class="col">
+          <label for="fioInput">Входной массив V (16 символов, Windows-1251)</label>
+          <input type="text" id="fioInput" value="ИВАНОВДЕМЕНТИЙАН" maxlength="16" />
+        </div>
+        <div class="col" style="max-width: 220px;">
+          <label for="roundsInput">Количество раундов (1..16)</label>
+          <input type="number" id="roundsInput" min="1" max="16" value="2" />
+        </div>
+      </div>
+      <div class="btn-group">
+        <button id="btnRun">Выполнить преобразование L</button>
+        <button id="btnTestPdf" class="outline">Тест из методички (C1)</button>
+      </div>
+      <div id="statusMsg"></div>
+    </div>
+
+    <div class="card" id="gfCard">
+      <h2>Умножение двух байт в GF(2<sup>8</sup>) mod 0x1C3 (для защиты)</h2>
+      <div class="row">
+        <div class="col" style="max-width: 200px;">
+          <label for="gfA">Байт A (HEX)</label>
+          <input type="text" id="gfA" value="84" maxlength="2" />
+        </div>
+        <div class="col" style="max-width: 200px;">
+          <label for="gfB">Байт B (HEX)</label>
+          <input type="text" id="gfB" value="94" maxlength="2" />
+        </div>
+        <div class="col" style="display:flex;align-items:flex-end;">
+          <button id="btnGfMul" class="secondary">Умножить</button>
+        </div>
+      </div>
+      <div id="gfResult" class="mono" style="margin-top: 8px;">Введите два байта в HEX и нажмите «Умножить».</div>
+    </div>
+
+    <div class="card" id="resultCard" style="display: none;">
+      <h2>Пошаговые результаты раундов L</h2>
+      <div id="resultContent"></div>
+    </div>
+  </main>
+
+  <footer>ЯГТУ · СКЗИ · ПР4 «Кузнечик (преобразование L)» · 2026</footer>
+  <script src="js/common.js"></script>
+  <script src="js/pr4-kuznyechik.js"></script>
+</body>
+</html>

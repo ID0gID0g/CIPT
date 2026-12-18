@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ПР1 — Шифр Цезаря</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1>ПР1. Шифр Цезаря</h1>
+        <p class="subtitle">Шифрование, расшифрование по ключу, перебор (Brute Force) и частотный анализ</p>
+      </div>
+      <nav>
+        <a href="index.html">Главная</a>
+        <a href="pr1-caesar.html" class="active">ПР1</a>
+        <a href="pr2-permutation.html">ПР2</a>
+        <a href="pr3-gost28147.html">ПР3</a>
+        <a href="pr4-kuznyechik.html">ПР4</a>
+        <a href="pr5-algorithms.html">ПР5</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="card">
+      <h2>Параметры и исходный текст</h2>
+      <div class="row">
+        <div class="col" style="max-width: 220px;">
+          <label for="keyInput">Ключ k (от 1 до 32)</label>
+          <input type="number" id="keyInput" min="1" max="32" value="3" />
+        </div>
+        <div class="col">
+          <label for="fileInput">Загрузить текст из файла (.txt)</label>
+          <input type="file" id="fileInput" accept=".txt,text/plain" />
+        </div>
+      </div>
+
+      <label for="inputText">Входной текст (сюда вводится текст для шифрования или расшифрования)</label>
+      <textarea id="inputText" placeholder="Введите русский текст...">Съешь же ещё этих мягких французских булок, да выпей чаю.</textarea>
+
+      <div class="btn-group">
+        <button id="btnEncrypt">Зашифровать</button>
+        <button id="btnDecryptKey" class="secondary">Расшифровать по ключу</button>
+        <button id="btnBruteForce" class="outline">Перебор (1..32)</button>
+        <button id="btnFreqAnalysis" class="outline">Частотный анализ</button>
+        <button id="btnSave" class="outline">Сохранить результат (.txt)</button>
+        <button id="btnUseOutput" class="outline">⇄ Взять результат как вход</button>
+        <button id="btnClear" class="danger">Очистить поля</button>
+      </div>
+
+      <label for="outputText">Результат</label>
+      <textarea id="outputText" readonly placeholder="Здесь появится результат..."></textarea>
+      <div id="statusMsg"></div>
+    </div>
+
+    <div class="card" id="analysisCard" style="display: none;">
+      <h2 id="analysisTitle">Результаты анализа</h2>
+      <div id="analysisContent"></div>
+    </div>
+  </main>
+
+  <footer>ЯГТУ · СКЗИ · ПР1 «Шифр Цезаря» · 2026</footer>
+  <script src="js/common.js"></script>
+  <script src="js/pr1-caesar.js"></script>
+</body>
+</html>
